@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+
+class Biblioteca
+{
+    // Conjunto de géneros (sin duplicados)
+    static HashSet<string> generos = new HashSet<string>();
+
+    // Diccionario principal de la biblioteca
+    static Dictionary<int, Dictionary<string, object>> biblioteca = new Dictionary<int, Dictionary<string, object>>();
+
+    // Método para registrar un libro
+    static void RegistrarLibro(int codigo, string titulo, string autor, int anio, string genero)
+    {
+        if (biblioteca.ContainsKey(codigo))
+        {
+            Console.WriteLine("⚠️ El código ya existe. No se puede registrar el libro.");
+        }
+        else
+        {
+            biblioteca[codigo] = new Dictionary<string, object>()
+            {
+                {"titulo", titulo},
+                {"autor", autor},
+                {"anio", anio},
+                {"genero", genero}
+            };
+            generos.Add(genero);
+            Console.WriteLine($"✅ Libro '{titulo}' registrado con éxito.");
+        }
+    }
+
+    // Método para mostrar todos los libros
+    static void MostrarLibros()
+    {
+        Console.WriteLine("\n📚 Listado de libros en la biblioteca:");
+        foreach (var libro in biblioteca)
+        {
+            Console.WriteLine($"Código: {libro.Key} | " +
+                              $"Título: {libro.Value["titulo"]} | " +
+                              $"Autor: {libro.Value["autor"]} | " +
+                              $"Año: {libro.Value["anio"]} | " +
+                              $"Género: {libro.Value["genero"]}");
+        }
+    }
+
+    // Método para consultar un libro por código
+    static void ConsultarLibro(int codigo)
+    {
+        if (biblioteca.ContainsKey(codigo))
+        {
+            Console.WriteLine("\n🔍 Información del libro encontrado:");
+            foreach (var dato in biblioteca[codigo])
+            {
+                Console.WriteLine($"{dato.Key}: {dato.Value}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("❌ El libro no está registrado.");
+        }
+    }
+
+    // Método para mostrar los géneros disponibles
+    static void MostrarGeneros()
+    {
+        Console.WriteLine("\n📖 Géneros disponibles:");
+        foreach (var genero in generos)
+        {
+            Console.WriteLine($"- {genero}");
+        }
+    }
+
+    // Programa principal
+    static void Main(string[] args)
+    {
+        RegistrarLibro(1, "Cien Años de Soledad", "Gabriel García Márquez", 1967, "Novela");
+        RegistrarLibro(2, "Clean Code", "Robert C. Martin", 2008, "Tecnología");
+        RegistrarLibro(3, "El Principito", "Antoine de Saint-Exupéry", 1943, "Infantil");
+
+        MostrarLibros();
+        ConsultarLibro(2);
+        MostrarGeneros();
+    }
+}
